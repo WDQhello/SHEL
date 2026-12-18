@@ -98,6 +98,10 @@ model:
   clrf_retain_ratio: 0.70
   use_pace: true
   pace_strength: 0.50
+  global_weight: 0.60  # Regional weight = 1 - global_weight (0.40)
+
+train:
+  epochs: 20
 ```
 
 `clrf_retain_ratio` controls the proportion of important patch tokens retained by CLRF. PACE is applied only during training, preserving the behavior of the original implementation.
@@ -155,7 +159,7 @@ The shell scripts accept a configuration path followed by arbitrary `--set` over
 CUDA_VISIBLE_DEVICES=0,1,2 bash scripts/train_ddp.sh \
   configs/default.yaml \
   --set train.epochs=20 \
-  --set model.clrf_retain_ratio=0.2
+  --set model.clrf_retain_ratio=0.7
 ```
 
 ```bash

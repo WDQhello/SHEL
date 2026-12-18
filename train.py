@@ -41,6 +41,7 @@ def build_model(config: dict) -> DINOv3LoRAPACECLRF:
         clrf_retain_ratio=model_cfg["clrf_retain_ratio"],
         use_pace=model_cfg["use_pace"],
         pace_strength=model_cfg["pace_strength"],
+        global_weight=model_cfg.get("global_weight", 0.60),
     )
 
 

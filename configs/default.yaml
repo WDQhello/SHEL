@@ -16,11 +16,12 @@ model:
 
   # CLRF: Dynamic Important Region Token filtering
   clrf_hidden_dim: 256
-  clrf_retain_ratio: 0.10
+  clrf_retain_ratio: 0.70
 
   # PACE: Prior Information Region Enhancement
   use_pace: true
-  pace_strength: 0.20
+  pace_strength: 0.50
+  global_weight: 0.60  # Regional weight = 1 - global_weight (0.40)
 
 input:
   crop_size: 224
@@ -34,7 +35,7 @@ input:
     - .webp
 
 train:
-  epochs: 100
+  epochs: 20
   batch_size_per_gpu: 64
   num_workers: 8
   learning_rate: 0.0005

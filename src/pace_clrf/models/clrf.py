@@ -16,7 +16,7 @@ class CLRF(nn.Module):
         dim: int,
         num_classes: int = 2,
         hidden_dim: int = 256,
-        retain_ratio: float = 0.10,
+        retain_ratio: float = 0.70,
     ) -> None:
         super().__init__()
         if not 0 < retain_ratio <= 1:

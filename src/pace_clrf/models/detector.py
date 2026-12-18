@@ -23,11 +23,16 @@ class DINOv3LoRAPACECLRF(nn.Module):
         lora_rank: int = 2,
         lora_alpha: int = 2,
         clrf_hidden_dim: int = 256,
-        clrf_retain_ratio: float = 0.10,
+        clrf_retain_ratio: float = 0.70,
         use_pace: bool = True,
-        pace_strength: float = 0.20,
+        pace_strength: float = 0.50,
+        global_weight: float = 0.60,
     ) -> None:
         super().__init__()
+        if not 0.0 <= global_weight <= 1.0:
+            raise ValueError("global_weight must be in [0, 1]")
+        self.global_weight = global_weight
+        self.region_weight = 1.0 - global_weight
         self.use_pace = use_pace
 
         self.backbone = timm.create_model(
@@ -88,4 +93,4 @@ class DINOv3LoRAPACECLRF(nn.Module):
 
         global_logits = self.cls_head(cls_token)
         regional_logits = self.clrf(patch_tokens)
-        return (global_logits + regional_logits) / 2
+        return self.global_weight * global_logits + self.region_weight * regional_logits

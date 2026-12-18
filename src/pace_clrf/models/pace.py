@@ -12,7 +12,7 @@ class PACE(nn.Module):
     by the detector, matching the behavior of the original implementation.
     """
 
-    def __init__(self, embed_dim: int, strength: float = 0.20) -> None:
+    def __init__(self, embed_dim: int, strength: float = 0.50) -> None:
         super().__init__()
         self.strength = strength
 
